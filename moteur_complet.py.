@@ -1,0 +1,73 @@
+
+from analyseur import analyser_marche
+from tendance import detecter_tendance
+
+
+def analyser_complet(prix):
+
+    if len(prix) < 40:
+        return {
+            "direction": "ATTENTE",
+            "tendance": "DONNEES INSUFFISANTES",
+            "confirmation": "NON"
+        }
+
+    resultat = analyser_marche(prix)
+    tendance = detecter_tendance(prix)
+
+    if not isinstance(resultat, dict):
+        return {
+            "direction": "ATTENTE",
+            "tendance": tendance,
+            "confirmation": "NON"
+        }
+
+    direction_indicateurs = resultat.get(
+        "direction", "ATTENTE"
+    )
+
+    if (
+        tendance == "HAUSSE"
+        and direction_indicateurs == "HAUSSE"
+    ):
+        direction = "HAUSSE"
+        confirmation = "OUI"
+
+    elif (
+        tendance == "BAISSE"
+        and direction_indicateurs == "BAISSE"
+    ):
+        direction = "BAISSE"
+        confirmation = "OUI"
+
+    else:
+        direction = "ATTENTE"
+        confirmation = "NON"
+
+    return {
+        "direction": direction,
+        "tendance": tendance,
+        "confirmation": confirmation,
+        "rsi": resultat.get("rsi"),
+        "macd": resultat.get("macd"),
+        "signal": resultat.get("signal")
+    }
+
+
+if __name__ == "__main__":
+
+    prix_test = [
+        100 + i * 0.15 for i in range(40)
+    ]
+
+    resultat = analyser_complet(prix_test)
+
+    print("DIGIGAIN OTC SIGNALS")
+    print("--------------------")
+    print("MODE : SIMULATION")
+    print("DIRECTION :", resultat["direction"])
+    print("TENDANCE :", resultat["tendance"])
+    print("CONFIRMATION :", resultat["confirmation"])
+    print("RSI :", resultat.get("rsi"))
+    print("MACD :", resultat.get("macd"))
+    print("SIGNAL :", resultat.get("signal"))
