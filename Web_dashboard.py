@@ -287,15 +287,16 @@ serveur = HTTPServer(
 print("--------------------------------")
 print("DIGIGAIN OTC SIGNALS")
 print("TABLEAU DE BORD DEMARRE")
+
 print("--------------------------------")
 print("Ouvre Chrome sur :")
 print("http://127.0.0.1:8080")
 print("--------------------------------")
 
-    try:
-        serveur.serve_forever()
-    except KeyboardInterrupt:
-        print("Serveur arrêté.")
-    finally:
-        serveur.server_close()
-web_dashboard.pyweb_dashboard.py
+try:
+    serveur.serve_forever()
+except KeyboardInterrupt:
+    print("Serveur arrêté.")
+finally:
+    serveur.server_close()
+
