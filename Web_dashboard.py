@@ -275,21 +275,22 @@ if __name__ == "__main__":
 
     import os
 
+
+
 port = int(os.environ.get("PORT", 8080))
 
 serveur = HTTPServer(
     ("0.0.0.0", port),
     DigiGainHandler
 )
-    )
 
-    print("--------------------------------")
-    print("DIGIGAIN OTC SIGNALS")
-    print("TABLEAU DE BORD DEMARRE")
-    print("--------------------------------")
-    print("Ouvre Chrome sur :")
-    print("http://127.0.0.1:8080")
-    print("--------------------------------")
+print("--------------------------------")
+print("DIGIGAIN OTC SIGNALS")
+print("TABLEAU DE BORD DEMARRE")
+print("--------------------------------")
+print("Ouvre Chrome sur :")
+print("http://127.0.0.1:8080")
+print("--------------------------------")
 
     try:
         serveur.serve_forever()
